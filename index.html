@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازارینو | دوره‌ها و ابزارهای بازاریابی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24123a;--bg:#f7f5fb;--card:#fff;--violet:#5b2be0;--coral:#e8434f;--sun:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;background:var(--ink);color:#fff;z-index:5}
+header .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0}
+header nav{display:flex;gap:18px}
+.logo{font-weight:900;font-size:1.3rem;color:var(--sun)}
+.hero{background:var(--violet);color:#fff;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.5;margin-bottom:12px}
+.funnel a{display:block;margin:8px auto;padding:14px;text-align:center;font-weight:600;background:var(--sun);color:var(--ink);border-radius:8px}
+.funnel a:nth-child(2){width:80%;background:#fff}
+.funnel a:nth-child(3){width:60%;background:var(--coral);color:#fff}
+section{padding:56px 0}
+h2{font-size:1.8rem;font-weight:900;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink);scroll-margin-top:90px}
+.card h3{font-size:1.25rem}
+.price{font-weight:900;color:var(--violet);font-size:1.3rem;margin:10px 0}
+.btn{display:inline-block;border:0;border-radius:10px;padding:9px 22px;background:var(--coral);color:#fff;font:600 1rem Vazirmatn,Tahoma;cursor:pointer}
+details{margin-top:16px;border-top:1px solid #ddd;padding-top:10px}
+summary{cursor:pointer;font-weight:600}
+input,select,textarea{width:100%;margin-top:8px;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit}
+.review{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#tools{background:#ece5ff}
+footer{background:var(--ink);color:#fff;padding:48px 0;text-align:center}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0}
+.social a{border:2px solid var(--sun);border-radius:30px;padding:6px 22px}
+.social a:hover{background:var(--sun);color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#" class="logo">بازارینو</a>
+  <nav><a href="#courses">دوره‌ها</a><a href="#tools">ابزار تولید محتوا</a><a href="#contact">ارتباط با ما</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>بازاریابی را یاد بگیر و مشتری بساز</h1>
+    <p>آموزش‌های کاربردی و ابزارهای آماده برای رشد کسب‌وکار شما.</p><br>
+    <a class="btn" href="#courses">دیدن دوره‌ها</a>
+  </div>
+  <div class="funnel">
+    <a href="#c1">دیده شو: تولید محتوا</a>
+    <a href="#c2">جذب کن: اینستاگرام</a>
+    <a href="#c3">بفروش: کپی‌رایتینگ</a>
+  </div>
+</div></div>
+
+<section id="courses"><div class="wrap"><h2>دوره‌های آموزشی</h2><div class="grid" id="courseList"></div></div></section>
+<section id="tools"><div class="wrap"><h2>ابزارهای تولید محتوا</h2><div class="grid" id="toolList"></div></div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2>ارتباط با ما</h2>
+  <p>سؤالی دارید؟ در شبکه‌های اجتماعی پیام بدهید.</p>
+  <div class="social" id="social"></div>
+</div></footer>
+
+<script>
+/* ===== تنظیمات: فقط این قسمت را ویرایش کنید ===== */
+const SOCIAL = {
+  "تلگرام": "https://t.me/YOUR_ID",
+  "واتساپ": "https://wa.me/989000000000",
+  "اینستاگرام": "https://instagram.com/YOUR_ID",
+  "لینکدین": "https://linkedin.com/in/YOUR_ID",
+  "یوتیوب": "https://youtube.com/@YOUR_ID",
+  "ایمیل": "mailto:you@example.com"
+};
+// pay: لینک درگاه پرداخت هر محصول؛ اگر خالی باشد سفارش به واتساپ می‌رود
+const COURSES = [
+  {id:"c1", name:"تولید محتوای حرفه‌ای", desc:"ایده‌یابی، تقویم محتوا و ساخت ویدیو.", price:"۱٬۴۹۰٬۰۰۰", pay:""},
+  {id:"c2", name:"بازاریابی اینستاگرام", desc:"رشد پیج، ریلز و تبلیغات هدفمند.", price:"۱٬۹۹۰٬۰۰۰", pay:""},
+  {id:"c3", name:"کپی‌رایتینگ فروش", desc:"نوشتن متن تبلیغاتی و صفحه فروش.", price:"۱٬۲۹۰٬۰۰۰", pay:""}
+];
+const TOOLS = [
+  {name:"پک قالب پست و استوری", desc:"قالب‌های قابل ویرایش برای شبکه‌های اجتماعی.", price:"۲۹۰٬۰۰۰", pay:""},
+  {name:"تقویم محتوای سالانه", desc:"فایل برنامه‌ریزی با مناسبت‌های فروش.", price:"۱۹۰٬۰۰۰", pay:""},
+  {name:"بانک کپشن و قلاب", desc:"متن‌های آماده برای شروع سریع.", price:"۲۴۰٬۰۰۰", pay:""}
+];
+/* ================================================ */
+
+const buyLink = p => p.pay || SOCIAL["واتساپ"] + "?text=" + encodeURIComponent("سلام، می‌خواهم سفارش بدهم: " + p.name);
+
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  if(cls) e.className = cls;
+  return e;
+}
+
+function card(p){
+  const c = el("article","","card");
+  const a = el("a","خرید","btn");
+  a.href = buyLink(p); a.target = "_blank"; a.rel = "noopener";
+  c.append(el("h3",p.name), el("p",p.desc), el("p",p.price+" تومان","price"), a);
+  return c;
+}
+
+function load(key){
+  try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
+}
+
+function reviews(course){
+  const key = "reviews_" + course.id;
+  const box = el("details");
+  const title = el("summary");
+  const list = el("div");
+  const form = el("form");
+  form.innerHTML = `<input name="n" placeholder="نام شما" aria-label="نام" required maxlength="40">
+    <select name="s" aria-label="امتیاز"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+    <textarea name="t" placeholder="نظر شما" aria-label="نظر" required maxlength="500"></textarea>
+    <button class="btn">ثبت نظر</button>`;
+  let items = load(key);
+  function draw(){
+    title.textContent = `نظرات (${items.length.toLocaleString("fa-IR")})`;
+    list.replaceChildren(...items.map(r => el("div", `${"★".repeat(r.s)} ${r.n}: ${r.t}`, "review")));
+    if(!items.length) list.append(el("p","اولین نظر را شما بنویسید."));
+  }
+  form.onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    items.unshift({n:f.get("n"), s:+f.get("s"), t:f.get("t")});
+    try { localStorage.setItem(key, JSON.stringify(items)); } catch {}
+    form.reset(); draw();
+  };
+  draw();
+  box.append(title, list, form);
+  return box;
+}
+
+COURSES.forEach(p => {
+  const c = card(p);
+  c.id = p.id;
+  c.append(reviews(p));
+  document.getElementById("courseList").append(c);
+});
+TOOLS.forEach(p => document.getElementById("toolList").append(card(p)));
+for(const [name,url] of Object.entries(SOCIAL)){
+  const a = el("a",name);
+  a.href = url; a.target = "_blank"; a.rel = "noopener";
+  document.getElementById("social").append(a);
+}
+</script>
+</body>
+</html>
